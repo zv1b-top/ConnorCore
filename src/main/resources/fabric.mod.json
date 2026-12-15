@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "connorcore",
+  "version": "1.0.0",
+  "name": "ConnorCore",
+  "description": "Lightweight PvP HUD and performance tools",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.connor.client.ConnorCoreClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
