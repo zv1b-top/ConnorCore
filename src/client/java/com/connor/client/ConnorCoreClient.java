@@ -27,7 +27,7 @@ public class ConnorCoreClient implements ClientModInitializer {
 
                     if (client.player == null) return;
 
-                    int fps = MinecraftClient.getCurrentFps();
+                    int fps = MinecraftClient.getInstance().getCurrentFps();
 
                     context.fill(6, 6, 145, 49, 0xCC100B19);
 
