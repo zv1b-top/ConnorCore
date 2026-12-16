@@ -29,3 +29,13 @@ java {
 
     withSourcesJar()
 }
+loom {
+    splitEnvironmentSourceSets()
+
+    mods {
+        "connorcore" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
