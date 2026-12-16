@@ -12,9 +12,6 @@ base {
 }
 
 repositories {
-    mavenCentral()
-}
-repositories {
     maven {
         url = "https://maven.fabricmc.net/"
     }
