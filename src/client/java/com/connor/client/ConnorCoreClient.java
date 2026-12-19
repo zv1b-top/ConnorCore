@@ -1,4 +1,3 @@
-
 package com.connor.client;
 
 import net.fabricmc.api.ClientModInitializer;
