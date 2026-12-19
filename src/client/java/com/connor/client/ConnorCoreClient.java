@@ -14,7 +14,7 @@ public class ConnorCoreClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-    ClientInitializer.initialize();
+        ClientInitializer.initialize();
     }
         System.out.println("[ConnorCore] Started!");
 
