@@ -1,3 +1,4 @@
+
 package com.connor.client;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -14,7 +15,7 @@ public class ConnorCoreClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientInitializer.initialize();
-    }
+
         System.out.println("[ConnorCore] Started!");
 
         HudLayerRegistrationCallback.EVENT.register(drawer -> {
@@ -22,12 +23,11 @@ public class ConnorCoreClient implements ClientModInitializer {
                 IdentifiedLayer.MISC_OVERLAYS,
                 Identifier.of(MOD_ID, "main_hud"),
                 (context, tickCounter) -> {
-                    MinecraftClient client =
-                        MinecraftClient.getInstance();
+                    MinecraftClient client = MinecraftClient.getInstance();
 
                     if (client.player == null) return;
 
-                    int fps = MinecraftClient.getInstance().getCurrentFps();
+                    int fps = client.getCurrentFps();
 
                     context.fill(6, 6, 145, 49, 0xCC100B19);
 
