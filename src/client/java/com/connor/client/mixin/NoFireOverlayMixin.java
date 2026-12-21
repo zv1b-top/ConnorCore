@@ -1,4 +1,3 @@
-
 package com.connor.client.mixin;
 
 import com.connor.client.ClientContext;
