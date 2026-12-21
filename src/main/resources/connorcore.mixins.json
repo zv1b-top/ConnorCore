@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.connor.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "NoFireOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
