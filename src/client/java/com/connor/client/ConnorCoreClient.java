@@ -4,9 +4,14 @@ package com.connor.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.HudLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.IdentifiedLayer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.option.KeyBinding;
+import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import org.lwjgl.glfw.GLFW;
 
 public class ConnorCoreClient implements ClientModInitializer {
 
@@ -17,6 +22,23 @@ public class ConnorCoreClient implements ClientModInitializer {
         ClientInitializer.initialize();
 
         System.out.println("[ConnorCore] Started!");
+
+        KeyBinding openMenuKey = KeyBindingHelper.registerKeyBinding(
+                new KeyBinding(
+                        "key.connorcore.open_menu",
+                        InputUtil.Type.KEYSYM,
+                        GLFW.GLFW_KEY_B,
+                        "category.connorcore"
+                )
+        );
+
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (openMenuKey.wasPressed()) {
+                if (client.currentScreen == null) {
+                    client.setScreen(new ConnorMenuScreen());
+                }
+            }
+        });
 
         HudLayerRegistrationCallback.EVENT.register(drawer -> {
             drawer.attachLayerAfter(
