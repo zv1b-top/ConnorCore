@@ -39,7 +39,10 @@ loom {
         "connorcore" {
             sourceSet sourceSets.main
             sourceSet sourceSets.client
+        }
+    }
+
     mixin {
         defaultRefmapName = "connorcore-refmap.json"
     }
-    }
+}
