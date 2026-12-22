@@ -3,10 +3,11 @@ package com.connor.client.mixin;
 import com.connor.client.ClientContext;
 import com.connor.client.ClientInitializer;
 import com.connor.client.Module;
-import net.minecraft.client.MinecraftClient;
+
 import net.minecraft.client.gui.hud.InGameOverlayRenderer;
-import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.render.VertexConsumerProvider;
+import net.minecraft.client.util.math.MatrixStack;
+
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -21,8 +22,8 @@ public class NoFireOverlayMixin {
         cancellable = true
     )
     private static void connorCore$removeFire(
-        MinecraftClient client,
         MatrixStack matrices,
+        VertexConsumerProvider vertexConsumers,
         CallbackInfo ci
     ) {
         ClientContext context = ClientInitializer.getContext();
